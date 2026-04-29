@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="theme-color" content="#f3eedf" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="12 Week" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="manifest" href='data:application/manifest+json;charset=utf-8,{"name":"12 Week","short_name":"12 Week","start_url":"https://wizhimo.github.io/treehabit2","display":"standalone","orientation":"portrait","background_color":"%23f3eedf","theme_color":"%23f3eedf","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22%3E%3Crect width=%22192%22 height=%22192%22 fill=%22%23f3eedf%22/%3E%3Cpath d=%22M96 40 C 70 70 70 110 96 140 C 122 110 122 70 96 40 Z%22 fill=%22%236b8e5a%22/%3E%3Cpath d=%22M96 100 L96 160%22 stroke=%22%23553c2c%22 stroke-width=%226%22/%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}' />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 180 180%22%3E%3Crect width=%22180%22 height=%22180%22 fill=%22%23f3eedf%22/%3E%3Cpath d=%22M90 38 C 65 66 65 104 90 132 C 115 104 115 66 90 38 Z%22 fill=%22%236b8e5a%22/%3E%3Cpath d=%22M90 96 L90 150%22 stroke=%22%23553c2c%22 stroke-width=%225%22/%3E%3C/svg%3E" />
+<title>12 Week — My Tree</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   ZEN GARDEN — design tokens
+   ============================================ */
+:root {
+  /* warm paper / cream base */
+  --paper: #f3eedf;
+  --paper-deep: #ebe3cd;
+  --paper-soft: #faf6ea;
+  --paper-card: #fbf8ec;
+
+  /* sumi ink */
+  --ink: #2a2620;
+  --ink-soft: #4a443a;
+  --ink-mute: #7a7064;
+  --ink-faint: #a89e8e;
+  --ink-line: #d4c9b0;
+  --ink-hair: #e8dec7;
+
+  /* sage greens */
+  --sage-deep: #4a6b48;
+  --sage: #6b8e5a;
+  --sage-mid: #88a674;
+  --sage-light: #b9cba3;
+  --sage-pale: #dde6cf;
+  --sage-wash: #eef3e3;
+
+  /* accents */
+  --moss: #3d5c3a;
+  --bark: #6b4f3a;
+  --bark-deep: #553c2c;
+  --bark-light: #8a6c52;
+  --earth: #c4a575;
+
+  /* warm sun */
+  --amber: #c98942;
+  --amber-soft: #e3b27a;
+  --blossom: #d4928e;
+  --blossom-soft: #e8b8b3;
+
+  /* status */
+  --success: #6b9648;
+  --success-bg: #e0ebd0;
+  --gentle-warn: #c98942;
+
+  /* type */
+  --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Nunito', system-ui, sans-serif;
+
+  /* shadow */
+  --shadow-sm: 0 1px 2px rgba(85, 60, 44, 0.06);
+  --shadow-md: 0 2px 8px rgba(85, 60, 44, 0.08), 0 1px 2px rgba(85,60,44,0.04);
+  --shadow-lg: 0 4px 16px rgba(85, 60, 44, 0.10), 0 2px 4px rgba(85,60,44,0.05);
+
+  /* safe areas */
+  --sa-top: env(safe-area-inset-top, 0px);
+  --sa-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* paper texture */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(201, 137, 66, 0.06), transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(107, 142, 90, 0.08), transparent 55%);
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 1;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(85, 60, 44, 0.018) 0.5px, transparent 1px),
+    radial-gradient(circle at 75% 75%, rgba(85, 60, 44, 0.014) 0.5px, transparent 1px);
+  background-size: 4px 4px, 7px 7px;
+  opacity: 0.7;
+}
+
+/* ============================================
+   APP SHELL
+   ============================================ */
+#app {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-top: var(--sa-top);
+  padding-bottom: calc(82px + var(--sa-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+.serif { font-family: var(--serif); }
+.italic { font-style: italic; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; letter-spacing: -0.01em; color: var(--ink); }
+h1 { font-size: 28px; line-height: 1.1; font-weight: 500; }
+h2 { font-size: 22px; line-height: 1.2; }
+h3 { font-size: 17px; line-height: 1.3; }
+p { margin: 0; }
+
+.text-mute { color: var(--ink-mute); }
+.text-faint { color: var(--ink-faint); }
+.text-sage { color: var(--sage-deep); }
+.text-bark { color: var(--bark-deep); }
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-mute);
+}
+
+/* ============================================
+   TOP BAR
+   ============================================ */
+.topbar {
+  padding: 18px 22px 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.topbar .leaf-mark {
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+}
+.topbar .titles { flex: 1; min-width: 0; }
+.topbar h1 { font-size: 22px; }
+.topbar .sub { font-family: var(--serif); font-style: italic; color: var(--ink-mute); font-size: 13px; margin-top: 1px; }
+
+.topbar .greeting-block {
+  flex: 1;
+}
+.topbar .greeting {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.topbar .greeting .name { color: var(--sage-deep); font-style: italic; font-weight: 500; }
+.topbar .date {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink-mute);
+  margin-top: 2px;
+}
+
+/* ============================================
+   SECTION HEADERS
+   ============================================ */
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 22px 22px 10px;
+}
+.section-title h2 { font-size: 18px; font-weight: 500; }
+.section-title .sub { font-family: var(--serif); font-style: italic; color: var(--ink-mute); font-size: 13px; }
+.section-title .right { margin-left: auto; font-size: 12px; color: var(--ink-mute); font-weight: 600; letter-spacing: 0.05em; }
+
+/* ============================================
+   TREE CARD
+   ============================================ */
+.tree-card {
+  margin: 6px 22px 8px;
+  background: linear-gradient(170deg, var(--sage-wash) 0%, var(--paper-card) 70%);
+  border: 1px solid var(--ink-line);
+  border-radius: 18px;
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.tree-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(201, 137, 66, 0.12), transparent 50%),
+    radial-gradient(ellipse at 20% 90%, rgba(107, 142, 90, 0.15), transparent 55%);
+  pointer-events: none;
+}
+.tree-stage-wrap {
+  position: relative;
+  height: 240px;
+  display: grid;
+  place-items: end center;
+  z-index: 1;
+}
+.tree-stage-wrap svg { display: block; max-height: 100%; }
+
+.tree-meta {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  position: relative; z-index: 1;
+}
+.tree-meta .stage-name {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+  font-style: italic;
+}
+.tree-meta .stage-sub {
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 2px;
+}
+.tree-meta .leaf-count {
+  text-align: right;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--sage-deep);
+  line-height: 1;
+}
+.tree-meta .leaf-count small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* progress to next stage */
+.next-stage {
+  margin-top: 12px;
+  position: relative; z-index: 1;
+}
+.next-stage .lbl {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--ink-mute);
+  font-weight: 600; letter-spacing: 0.04em;
+  margin-bottom: 5px;
+}
+.next-stage .bar {
+  height: 5px;
+  background: var(--paper-deep);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--ink-hair);
+}
+.next-stage .bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sage-mid), var(--sage));
+  border-radius: 3px;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================
+   STAT CHIPS
+   ============================================ */
+.stat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin: 0 22px;
+}
+.stat-chip {
+  background: var(--paper-soft);
+  border: 1px solid var(--ink-line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.stat-chip .v {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1;
+}
+.stat-chip .v.sage { color: var(--sage-deep); }
+.stat-chip .v.amber { color: var(--amber); }
+.stat-chip .l {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* ============================================
+   TASK ROWS
+   ============================================ */
+.task-list { padding: 0 22px; }
+
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 12px;
+  background: var(--paper-card);
+  border: 1px solid var(--ink-hair);
+  border-radius: 14px;
+  margin-bottom: 8px;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+.task-row.done {
+  background: var(--sage-wash);
+  border-color: var(--sage-light);
+}
+.task-row .check {
+  flex: 0 0 28px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-line);
+  background: var(--paper-soft);
+  display: grid; place-items: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.task-row.done .check {
+  background: var(--sage);
+  border-color: var(--sage);
+  box-shadow: 0 0 0 4px var(--sage-pale);
+}
+.task-row .check svg { width: 14px; height: 14px; color: var(--paper-soft); opacity: 0; transition: opacity 0.2s; }
+.task-row.done .check svg { opacity: 1; }
+
+.task-row .body { flex: 1; min-width: 0; }
+.task-row .title {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.task-row.done .title {
+  color: var(--ink-mute);
+  text-decoration: line-through;
+  text-decoration-color: var(--sage);
+  text-decoration-thickness: 1px;
+}
+.task-row .meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--ink-mute);
+  margin-top: 2px;
+  font-weight: 500;
+}
+.task-row .meta .streak {
+  display: inline-flex; align-items: center; gap: 3px;
+  color: var(--amber);
+}
+.task-row .meta .badge {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  font-weight: 700;
+}
+
+.task-row .menu-btn {
+  flex: 0 0 32px;
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: transparent;
+  border: 0;
+  color: var(--ink-faint);
+  display: grid; place-items: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.task-row .menu-btn:active { background: var(--paper-deep); color: var(--ink-soft); }
+
+/* slide-to-delete affordance */
+.task-row.swiping { transition: none; }
+.task-row .delete-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 60%, var(--blossom) 100%);
+  display: flex; justify-content: flex-end; align-items: center;
+  padding-right: 22px;
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.empty-state {
+  margin: 14px 22px;
+  padding: 28px 22px;
+  background: var(--paper-soft);
+  border: 1.5px dashed var(--ink-line);
+  border-radius: 16px;
+  text-align: center;
+}
+.empty-state .icon {
+  width: 56px; height: 56px;
+  margin: 0 auto 12px;
+  display: grid; place-items: center;
+  background: var(--sage-wash);
+  border-radius: 50%;
+  color: var(--sage-deep);
+}
+.empty-state h3 { font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+.empty-state p { font-family: var(--serif); font-style: italic; color: var(--ink-mute); font-size: 14px; line-height: 1.4; max-width: 280px; margin: 0 auto 16px; }
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.btn-primary {
+  background: var(--sage);
+  border-color: var(--sage-deep);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:active { background: var(--sage-deep); transform: translateY(1px); }
+.btn-ghost {
+  border-color: var(--ink-line);
+  background: var(--paper-soft);
+  color: var(--ink-soft);
+}
+.btn-ghost:active { background: var(--paper-deep); }
+.btn-danger {
+  border-color: var(--blossom);
+  background: var(--paper-soft);
+  color: #a85048;
+}
+.btn-danger:active { background: var(--blossom-soft); }
+
+/* ============================================
+   BOTTOM NAV
+   ============================================ */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 40;
+  padding: 8px 12px calc(8px + var(--sa-bottom));
+  background: linear-gradient(180deg, transparent, var(--paper) 30%);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.bottom-nav-inner {
+  pointer-events: auto;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  background: var(--paper-card);
+  border: 1px solid var(--ink-line);
+  border-radius: 18px;
+  padding: 6px;
+  box-shadow: var(--shadow-lg);
+  max-width: 460px;
+  width: 100%;
+}
+.nav-btn {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  padding: 8px 4px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-faint);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+.nav-btn svg { width: 22px; height: 22px; }
+.nav-btn.active {
+  color: var(--sage-deep);
+  background: var(--sage-wash);
+}
+.nav-btn.add-btn {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  margin: -14px 6px 0;
+  border-radius: 50%;
+  background: var(--sage);
+  border: 3px solid var(--paper);
+  color: white;
+  box-shadow: var(--shadow-md), 0 0 0 1px var(--sage-deep);
+}
+.nav-btn.add-btn svg { width: 24px; height: 24px; color: white; }
+.nav-btn.add-btn:active { background: var(--sage-deep); }
+
+/* ============================================
+   VIEW SWITCH (period)
+   ============================================ */
+.view-switch {
+  display: flex;
+  margin: 10px 22px 4px;
+  background: var(--paper-soft);
+  border: 1px solid var(--ink-hair);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+.view-switch button {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: var(--ink-mute);
+  padding: 9px 8px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+.view-switch button.active {
+  color: var(--sage-deep);
+  background: var(--paper-card);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ============================================
+   WEEK STRIP
+   ============================================ */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 8px 22px 12px;
+}
+.day-cell {
+  background: var(--paper-card);
+  border: 1px solid var(--ink-hair);
+  border-radius: 12px;
+  padding: 10px 4px 8px;
+  text-align: center;
+  position: relative;
+}
+.day-cell .dow { font-size: 10px; letter-spacing: 0.12em; color: var(--ink-mute); text-transform: uppercase; font-weight: 600; }
+.day-cell .num { font-family: var(--serif); font-size: 18px; font-weight: 500; color: var(--ink); margin-top: 2px; line-height: 1; }
+.day-cell .pips { display: flex; justify-content: center; gap: 2px; margin-top: 7px; height: 5px; }
+.day-cell .pip { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-line); }
+.day-cell .pip.done { background: var(--sage); }
+.day-cell.today {
+  background: var(--sage-wash);
+  border-color: var(--sage-mid);
+  box-shadow: 0 0 0 2px var(--sage-pale);
+}
+.day-cell.today .num { color: var(--sage-deep); }
+.day-cell.future { opacity: 0.55; }
+
+/* ============================================
+   MONTHLY GRID
+   ============================================ */
+.month-card {
+  margin: 0 22px 14px;
+  background: var(--paper-card);
+  border: 1px solid var(--ink-line);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.month-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 12px;
+}
+.month-head h3 { font-size: 18px; font-style: italic; }
+.month-head .total { font-size: 12px; color: var(--ink-mute); font-weight: 600; letter-spacing: 0.04em; }
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.month-grid .dow-h {
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 0;
+}
+.month-cell {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--ink);
+  border-radius: 8px;
+  position: relative;
+  background: var(--paper-soft);
+  border: 1px solid var(--ink-hair);
+}
+.month-cell.empty {
+  background: transparent;
+  border: 0;
+  color: transparent;
+}
+.month-cell.today {
+  background: var(--sage-wash);
+  border-color: var(--sage);
+  font-weight: 600;
+}
+.month-cell.future { opacity: 0.4; }
+.month-cell .leaf-mark {
+  position: absolute;
+  top: 2px; right: 2px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+.month-cell.bg-1 { background: #f1f0d3; }
+.month-cell.bg-2 { background: #dde6cf; }
+.month-cell.bg-3 { background: #b9cba3; color: var(--moss); }
+.month-cell.bg-4 { background: #88a674; color: white; }
+
+.month-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--ink-mute);
+}
+.month-legend .scale { display: flex; gap: 3px; }
+.month-legend .scale span { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--ink-hair); }
+
+/* ============================================
+   YEARLY VIEW
+   ============================================ */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 0 22px;
+}
+.year-month {
+  background: var(--paper-card);
+  border: 1px solid var(--ink-hair);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.year-month .name {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.year-month .year-tree {
+  height: 56px;
+  display: grid;
+  place-items: end center;
+  margin-bottom: 6px;
+}
+.year-month .year-stat {
+  font-size: 11px;
+  color: var(--ink-mute);
+  font-weight: 600;
+}
+.year-month.current {
+  background: var(--sage-wash);
+  border-color: var(--sage-mid);
+}
+.year-month.current .name { color: var(--sage-deep); }
+
+.season-band {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 0 22px;
+  margin-bottom: 12px;
+}
+.season-pill {
+  background: var(--paper-card);
+  border: 1px solid var(--ink-hair);
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+.season-pill .num {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--sage-deep);
+  display: block;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.season-pill.active {
+  background: var(--sage-wash);
+  border-color: var(--sage);
+}
+
+/* ============================================
+   WELCOME / ONBOARDING
+   ============================================ */
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  padding: calc(28px + var(--sa-top)) 24px calc(24px + var(--sa-bottom));
+  overflow-y: auto;
+}
+.welcome::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 70%, rgba(107, 142, 90, 0.18), transparent 60%),
+    radial-gradient(ellipse at 50% 0%, rgba(201, 137, 66, 0.10), transparent 50%);
+  pointer-events: none;
+}
+.welcome-inner {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  max-width: 360px;
+  margin: 0 auto;
+  width: 100%;
+}
+.welcome .seedling {
+  margin: 0 auto 24px;
+  height: 200px;
+  display: grid; place-items: end center;
+}
+.welcome h1 {
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.welcome h1 .accent {
+  color: var(--sage-deep);
+  font-style: italic;
+}
+.welcome p {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-mute);
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.welcome .name-input {
+  width: 100%;
+  background: var(--paper-soft);
+  border: 1.5px solid var(--ink-line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-family: var(--serif);
+  font-size: 18px;
+  text-align: center;
+  margin-top: 22px;
+  outline: none;
+  color: var(--ink);
+}
+.welcome .name-input:focus {
+  border-color: var(--sage);
+  background: white;
+}
+.welcome .name-input::placeholder { color: var(--ink-faint); font-style: italic; }
+.welcome .actions { margin-top: 22px; }
+.welcome .actions .btn { width: 100%; padding: 14px; font-size: 15px; }
+
+@keyframes welcomeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.welcome-inner > * { animation: welcomeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.welcome-inner > *:nth-child(2) { animation-delay: 0.1s; }
+.welcome-inner > *:nth-child(3) { animation-delay: 0.2s; }
+.welcome-inner > *:nth-child(4) { animation-delay: 0.3s; }
+.welcome-inner > *:nth-child(5) { animation-delay: 0.4s; }
+
+/* ============================================
+   MODAL
+   ============================================ */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  z-index: 150;
+  background: rgba(42, 38, 32, 0.45);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  animation: fadeIn 0.25s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--paper-card);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -10px 30px rgba(42,38,32,0.25);
+  padding: 18px 22px calc(22px + var(--sa-bottom));
+  max-height: 92dvh;
+  overflow-y: auto;
+  animation: slideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+.modal-handle {
+  width: 38px; height: 4px;
+  background: var(--ink-line);
+  border-radius: 2px;
+  margin: 0 auto 14px;
+}
+.modal h2 { text-align: center; font-size: 22px; font-weight: 500; }
+.modal .modal-sub { text-align: center; font-family: var(--serif); font-style: italic; color: var(--ink-mute); font-size: 14px; margin: 4px 0 18px; }
+
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.field input, .field textarea {
+  width: 100%;
+  background: var(--paper-soft);
+  border: 1.5px solid var(--ink-line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s;
+}
+.field input:focus, .field textarea:focus {
+  border-color: var(--sage);
+  background: white;
+}
+.field textarea { min-height: 70px; resize: vertical; font-family: var(--serif); }
+
+.suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.suggest button {
+  background: var(--paper-soft);
+  border: 1px solid var(--ink-hair);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.suggest button:active {
+  background: var(--sage-wash);
+  border-color: var(--sage);
+}
+
+/* ============================================
+   ACTION SHEET
+   ============================================ */
+.sheet-action {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 8px;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 10px;
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.sheet-action:active { background: var(--paper-soft); }
+.sheet-action svg { width: 20px; height: 20px; color: var(--ink-mute); }
+.sheet-action.danger { color: #a85048; }
+.sheet-action.danger svg { color: #a85048; }
+.sheet-action + .sheet-action { border-top: 1px solid var(--ink-hair); }
+
+/* ============================================
+   CELEBRATION
+   ============================================ */
+.celebration {
+  position: fixed; inset: 0;
+  z-index: 300;
+  display: grid; place-items: center;
+  pointer-events: none;
+  background: rgba(243, 238, 223, 0.85);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.celebration.show { opacity: 1; pointer-events: auto; }
+.celebration .burst {
+  text-align: center;
+  padding: 40px 30px;
+  animation: cel 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes cel {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.celebration .leaf-burst {
+  width: 80px; height: 80px;
+  margin: 0 auto 18px;
+  display: grid; place-items: center;
+  position: relative;
+}
+.celebration h2 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--sage-deep);
+}
+.celebration .quote {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-mute);
+  margin-top: 10px;
+  font-size: 15px;
+  max-width: 280px;
+}
+.celebration .stat {
+  margin-top: 16px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--sage-deep);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@keyframes leafFall {
+  0% { transform: translate(0, -40px) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate(var(--dx), 240px) rotate(var(--dr)); opacity: 0; }
+}
+.falling-leaf {
+  position: absolute;
+  width: 12px; height: 12px;
+  pointer-events: none;
+  animation: leafFall 2s ease-in forwards;
+}
+
+/* ============================================
+   TOAST
+   ============================================ */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(110px + var(--sa-bottom));
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper-soft);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 400;
+  box-shadow: var(--shadow-lg);
+  animation: toastIn 0.3s cubic-bezier(0.22, 1, 0.36, 1), toastOut 0.3s ease 1.6s forwards;
+}
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes toastOut { to { opacity: 0; transform: translate(-50%, -8px); } }
+
+/* ============================================
+   TWEAKS PANEL
+   ============================================ */
+.tweaks-panel {
+  position: fixed;
+  bottom: calc(96px + var(--sa-bottom));
+  right: 14px;
+  width: 240px;
+  z-index: 60;
+  background: var(--paper-card);
+  border: 1px solid var(--ink-line);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow-lg);
+  display: none;
+}
+.tweaks-panel.show { display: block; }
+.tweaks-panel h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.tweaks-panel h3 button {
+  background: transparent; border: 0;
+  color: var(--ink-faint);
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
+.tweak-row { margin-bottom: 12px; }
+.tweak-row .lbl {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.tweak-row .opts { display: flex; gap: 4px; flex-wrap: wrap; }
+.tweak-row .opts button {
+  flex: 1;
+  background: var(--paper-soft);
+  border: 1px solid var(--ink-hair);
+  color: var(--ink-soft);
+  padding: 8px 6px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  min-width: 60px;
+}
+.tweak-row .opts button.active {
+  background: var(--sage-wash);
+  border-color: var(--sage);
+  color: var(--sage-deep);
+}
+
+.hidden { display: none !important; }
+
+/* fade in helper */
+.fade-in { animation: fadeIn 0.35s ease both; }
+.slide-up-soft { animation: slideUpSubtle 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes slideUpSubtle {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* fade out for completed */
+@keyframes leafPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-week" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></symbol>
+    <symbol id="i-month" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18 M9 14h2 M13 14h2 M9 18h2 M13 18h2"/></symbol>
+    <symbol id="i-year" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3a14 14 0 0 1 0 18 M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6 M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 C 6 6 4 12 6 18 C 12 16 17 12 19 4 C 16 4 14 4 12 3 Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  </defs>
+</svg>
+
+<div id="app"></div>
+
+<script>
+/* =====================================================
+   STATE & STORAGE
+   ===================================================== */
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "previewStage": "auto"
+}/*EDITMODE-END*/;
+
+const STORAGE_KEY = '12w.zen.v1';
+const TWEAK_KEY = '12w.tweaks.zen.v1';
+
+const SUGGESTIONS = [
+  'Drink water', 'Read 20 pages', 'Meditate 10 min', 'Walk outside',
+  'Write in journal', 'Exercise 30 min', 'Sleep before midnight', 'Practice gratitude',
+  'Stretch', 'Learn something new'
+];
+
+const COMPLETION_MSGS = [
+  'Well done.', 'A new leaf.', 'Steady growth.', 'One step closer.',
+  'Quiet progress.', 'Beautifully done.', 'The tree is grateful.', 'A small victory.'
+];
+
+const QUOTES = [
+  "Small steps, every day.",
+  "The tree that grows tall starts small.",
+  "Each leaf is a moment of care.",
+  "Patience grows the deepest roots.",
+  "Tend it daily, and watch it bloom.",
+  "A garden tended is a life lived.",
+  "Today's care, tomorrow's shade."
+];
+
+function defaultState() {
+  return {
+    onboarded: false,
+    name: '',
+    tasks: [],          // [{id, title, createdAt, archived}]
+    completions: {},    // { 'YYYY-MM-DD': { taskId: true } }
+    streaks: {},        // { taskId: { current, best, lastDate } }
+    leavesEarned: 0,
+    view: 'today',      // today | week | month | year
+  };
+}
+
+let state = loadState();
+let tweaks = loadTweaks();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return Object.assign(defaultState(), JSON.parse(raw));
+  } catch(e) {}
+  return defaultState();
+}
+function loadTweaks() {
+  try {
+    const raw = localStorage.getItem(TWEAK_KEY);
+    if (raw) return Object.assign({}, TWEAK_DEFAULTS, JSON.parse(raw));
+  } catch(e) {}
+  return Object.assign({}, TWEAK_DEFAULTS);
+}
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function saveTweaks() { localStorage.setItem(TWEAK_KEY, JSON.stringify(tweaks)); }
+
+/* date helpers */
+function dKey(d = new Date()) {
+  const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function startOfWeek(d = new Date()) {
+  const x = new Date(d);
+  const day = x.getDay();
+  const diff = (day === 0 ? -6 : 1 - day);
+  x.setDate(x.getDate()+diff); x.setHours(0,0,0,0);
+  return x;
+}
+function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate()+n); return x; }
+function fmtDOW(d) { return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]; }
+function fmtMonthName(d) { return ['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]; }
+function fmtMonthShort(d) { return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]; }
+function timeGreeting() {
+  const h = new Date().getHours();
+  if (h < 5) return 'Still up,';
+  if (h < 12) return 'Good morning,';
+  if (h < 17) return 'Good afternoon,';
+  if (h < 21) return 'Good evening,';
+  return 'Good night,';
+}
+function fmtDate(d = new Date()) {
+  return d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+}
+
+/* =====================================================
+   TREE: derive stage from leaves
+   ===================================================== */
+const TREE_STAGES = [
+  { id: 0, name: 'Seed',     sub: 'Just planted',         min: 0,    next: 1   },
+  { id: 1, name: 'Sprout',   sub: 'First green appears',  min: 1,    next: 5   },
+  { id: 2, name: 'Sapling',  sub: 'Branching out',        min: 5,    next: 15  },
+  { id: 3, name: 'Young Tree', sub: 'Finding its shape',  min: 15,   next: 35  },
+  { id: 4, name: 'Mature Tree', sub: 'Full and strong',   min: 35,   next: 70  },
+  { id: 5, name: 'Elder Tree', sub: 'Wise and rooted',    min: 70,   next: 120 },
+  { id: 6, name: 'Ancient',   sub: 'A canopy for many',   min: 120,  next: 999 }
+];
+
+function stageForLeaves(leaves) {
+  for (let i = TREE_STAGES.length - 1; i >= 0; i--) {
+    if (leaves >= TREE_STAGES[i].min) return TREE_STAGES[i];
+  }
+  return TREE_STAGES[0];
+}
+
+/* =====================================================
+   TREE SVG GENERATION (procedural oak/maple)
+   - Trunk thickness, branch count, leaf clusters scale by leaves
+   ===================================================== */
+function getEffectiveStageIndex() {
+  if (tweaks.previewStage && tweaks.previewStage !== 'auto') {
+    const s = TREE_STAGES.find(x => x.id === parseInt(tweaks.previewStage));
+    if (s) return s.id;
+  }
+  return stageForLeaves(state.leavesEarned).id;
+}
+
+/**
+ * Render a tree SVG.
+ * @param {object} opts {leaves, w, h, stageOverride}
+ */
+function renderTree(opts = {}) {
+  const stageIdx = opts.stageOverride !== undefined ? opts.stageOverride : getEffectiveStageIndex();
+  const leaves = opts.leaves !== undefined ? opts.leaves : state.leavesEarned;
+  const w = opts.w || 280, h = opts.h || 240;
+  const cx = w/2;
+  const groundY = h - 14;
+
+  // params per stage
+  const cfg = {
+    0: { trunkH: 0,   trunkW: 0,  branches: 0, leafClusters: 0, canopyR: 0,  hasSeed: true },
+    1: { trunkH: 30,  trunkW: 4,  branches: 0, leafClusters: 1, canopyR: 14, hasSeed: false },
+    2: { trunkH: 60,  trunkW: 6,  branches: 2, leafClusters: 4, canopyR: 28, hasSeed: false },
+    3: { trunkH: 90,  trunkW: 9,  branches: 4, leafClusters: 9, canopyR: 50, hasSeed: false },
+    4: { trunkH: 120, trunkW: 13, branches: 6, leafClusters: 16, canopyR: 75, hasSeed: false },
+    5: { trunkH: 145, trunkW: 17, branches: 8, leafClusters: 24, canopyR: 92, hasSeed: false },
+    6: { trunkH: 165, trunkW: 22, branches: 10, leafClusters: 32, canopyR: 105, hasSeed: false }
+  }[stageIdx];
+
+  // ground
+  let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="xMidYMax meet">
+    <defs>
+      <radialGradient id="canopy-grad" cx="50%" cy="40%">
+        <stop offset="0" stop-color="#9ec77e"/>
+        <stop offset="0.6" stop-color="#6b8e5a"/>
+        <stop offset="1" stop-color="#3d5c3a"/>
+      </radialGradient>
+      <radialGradient id="canopy-grad-light" cx="50%" cy="35%">
+        <stop offset="0" stop-color="#c2d8a8"/>
+        <stop offset="1" stop-color="#88a674"/>
+      </radialGradient>
+      <linearGradient id="trunk-grad" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#553c2c"/>
+        <stop offset="0.5" stop-color="#7a5a40"/>
+        <stop offset="1" stop-color="#553c2c"/>
+      </linearGradient>
+      <radialGradient id="ground-grad" cx="50%" cy="50%">
+        <stop offset="0" stop-color="rgba(107,142,90,0.45)"/>
+        <stop offset="1" stop-color="rgba(107,142,90,0)"/>
+      </radialGradient>
+    </defs>`;
+
+  // ground shadow
+  svg += `<ellipse cx="${cx}" cy="${groundY+4}" rx="${Math.max(20, cfg.canopyR*0.9)}" ry="6" fill="url(#ground-grad)"/>`;
+
+  // ground line
+  svg += `<line x1="${cx-Math.max(40, cfg.canopyR*1.1)}" y1="${groundY}" x2="${cx+Math.max(40, cfg.canopyR*1.1)}" y2="${groundY}" stroke="#a89e8e" stroke-width="0.7" stroke-dasharray="2,2" opacity="0.5"/>`;
+
+  // SEED / SPROUT
+  if (stageIdx === 0) {
+    // seed in soil
+    svg += `<ellipse cx="${cx}" cy="${groundY-3}" rx="14" ry="3" fill="#8a6c52" opacity="0.4"/>`;
+    svg += `<ellipse cx="${cx}" cy="${groundY-2}" rx="6" ry="4" fill="#6b4f3a"/>`;
+    svg += `<path d="M ${cx-3} ${groundY-3} Q ${cx} ${groundY-7} ${cx+3} ${groundY-3}" fill="#88a674" opacity="0.7"/>`;
+    svg += `</svg>`;
+    return svg;
+  }
+
+  const topY = groundY - cfg.trunkH;
+
+  // trunk (slight curve for organic feel)
+  svg += `<path d="M ${cx - cfg.trunkW/2} ${groundY}
+    Q ${cx - cfg.trunkW/2 - 1} ${groundY - cfg.trunkH/2} ${cx - cfg.trunkW*0.4} ${topY}
+    L ${cx + cfg.trunkW*0.4} ${topY}
+    Q ${cx + cfg.trunkW/2 + 1} ${groundY - cfg.trunkH/2} ${cx + cfg.trunkW/2} ${groundY}
+    Z" fill="url(#trunk-grad)" stroke="#3d2a1e" stroke-width="0.4"/>`;
+
+  // bark texture lines
+  for (let i = 0; i < Math.floor(cfg.trunkH/22); i++) {
+    const y = groundY - 10 - i*22;
+    svg += `<path d="M ${cx-cfg.trunkW*0.35} ${y} Q ${cx} ${y-3} ${cx+cfg.trunkW*0.35} ${y}" stroke="#3d2a1e" stroke-width="0.6" fill="none" opacity="0.45"/>`;
+  }
+
+  // BRANCHES — radiating from trunk top + sides
+  const branches = [];
+  if (cfg.branches > 0) {
+    for (let i = 0; i < cfg.branches; i++) {
+      const t = i / Math.max(1, cfg.branches - 1);
+      // branches go upward and outward from upper part of trunk
+      const baseY = groundY - cfg.trunkH * (0.55 + Math.random()*0.4 - 0.2);
+      const side = i % 2 === 0 ? -1 : 1;
+      const angle = side * (0.6 + (i/cfg.branches)*0.5);
+      const len = cfg.trunkH * (0.4 + Math.random()*0.3);
+      const ex = cx + Math.sin(angle) * len * side * 1.2;
+      const ey = baseY - Math.cos(angle) * len;
+      const ctrlX = cx + (ex - cx) * 0.5;
+      const ctrlY = baseY - 8;
+      const thick = Math.max(1.5, cfg.trunkW * 0.4 * (1 - i*0.07));
+      svg += `<path d="M ${cx} ${baseY} Q ${ctrlX} ${ctrlY} ${ex} ${ey}" stroke="#553c2c" stroke-width="${thick}" stroke-linecap="round" fill="none" opacity="0.92"/>`;
+      branches.push({ x: ex, y: ey });
+    }
+  }
+
+  // CANOPY — main blob + extra clusters around branch tips
+  if (cfg.canopyR > 0) {
+    const canopyCenter = { x: cx, y: topY - cfg.canopyR * 0.55 };
+    // main canopy
+    const baseR = cfg.canopyR;
+    // multiple overlapping ellipses for organic shape
+    const blobs = [
+      { dx: 0, dy: 0, rx: baseR, ry: baseR*0.95, fill: 'url(#canopy-grad)' },
+      { dx: -baseR*0.5, dy: baseR*0.1, rx: baseR*0.7, ry: baseR*0.7, fill: 'url(#canopy-grad)' },
+      { dx: baseR*0.5, dy: baseR*0.1, rx: baseR*0.7, ry: baseR*0.7, fill: 'url(#canopy-grad)' },
+      { dx: 0, dy: -baseR*0.4, rx: baseR*0.65, ry: baseR*0.55, fill: 'url(#canopy-grad-light)' },
+      { dx: -baseR*0.3, dy: -baseR*0.2, rx: baseR*0.45, ry: baseR*0.45, fill: 'url(#canopy-grad-light)' },
+      { dx: baseR*0.3, dy: -baseR*0.2, rx: baseR*0.45, ry: baseR*0.45, fill: 'url(#canopy-grad-light)' }
+    ];
+    blobs.forEach(b => {
+      svg += `<ellipse cx="${canopyCenter.x + b.dx}" cy="${canopyCenter.y + b.dy}" rx="${b.rx}" ry="${b.ry}" fill="${b.fill}" opacity="0.96"/>`;
+    });
+
+    // extra small clusters at branch tips
+    branches.forEach(b => {
+      svg += `<ellipse cx="${b.x}" cy="${b.y}" rx="${baseR*0.32}" ry="${baseR*0.28}" fill="url(#canopy-grad)"/>`;
+      svg += `<ellipse cx="${b.x - 4}" cy="${b.y - 5}" rx="${baseR*0.18}" ry="${baseR*0.16}" fill="url(#canopy-grad-light)"/>`;
+    });
+
+    // little leaf accents (lighter dots for highlights)
+    const accentCount = Math.min(40, cfg.leafClusters * 1.5);
+    for (let i = 0; i < accentCount; i++) {
+      const angle = (i * 137.5) * Math.PI / 180;
+      const r = baseR * (0.3 + ((i*7)%10)/12);
+      const lx = canopyCenter.x + Math.cos(angle) * r;
+      const ly = canopyCenter.y + Math.sin(angle) * r * 0.85;
+      const lr = 1.5 + (i % 3) * 0.5;
+      const op = 0.4 + (i % 3) * 0.15;
+      svg += `<circle cx="${lx}" cy="${ly}" r="${lr}" fill="#c2d8a8" opacity="${op}"/>`;
+    }
+
+    // Stage 5+: add a couple of light fruits/blossoms
+    if (stageIdx >= 5) {
+      const fruitCount = stageIdx === 6 ? 6 : 3;
+      for (let i = 0; i < fruitCount; i++) {
+        const angle = (i * 113) * Math.PI / 180;
+        const r = baseR * 0.65;
+        const fx = canopyCenter.x + Math.cos(angle) * r;
+        const fy = canopyCenter.y + Math.sin(angle) * r * 0.85;
+        svg += `<circle cx="${fx}" cy="${fy}" r="2.2" fill="#d4928e" opacity="0.85"/>`;
+      }
+    }
+  } else if (stageIdx === 1) {
+    // sprout: 2 small leaves
+    svg += `<path d="M ${cx-2} ${topY+4} Q ${cx-12} ${topY-2} ${cx-3} ${topY-8} Q ${cx-6} ${topY-2} ${cx-2} ${topY+4} Z" fill="#88a674"/>`;
+    svg += `<path d="M ${cx+2} ${topY+4} Q ${cx+12} ${topY-2} ${cx+3} ${topY-8} Q ${cx+6} ${topY-2} ${cx+2} ${topY+4} Z" fill="#6b8e5a"/>`;
+  }
+
+  svg += `</svg>`;
+  return svg;
+}
+
+/* small tree for year grid */
+function renderMiniTree(stageIdx) {
+  return renderTree({ w: 60, h: 56, stageOverride: stageIdx });
+}
+
+/* leaf SVG (decorative) */
+function renderLeaf(color = '#6b8e5a') {
+  return `<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M12 3 C 6 6 4 12 6 18 C 12 16 17 12 19 4 C 16 4 14 4 12 3 Z" fill="${color}"/><path d="M6 18 Q 11 12 19 4" stroke="#3d5c3a" stroke-width="0.5" fill="none" opacity="0.6"/></svg>`;
+}
+
+/* =====================================================
+   TASK ACTIONS
+   ===================================================== */
+function addTask(title) {
+  if (!title || !title.trim()) return;
+  state.tasks.push({
+    id: 't' + Date.now() + Math.random().toString(36).slice(2,6),
+    title: title.trim(),
+    createdAt: Date.now()
+  });
+  saveState();
+  render();
+}
+
+function updateTask(id, title) {
+  const t = state.tasks.find(x => x.id === id);
+  if (!t) return;
+  t.title = title.trim() || t.title;
+  saveState();
+  render();
+}
+
+function deleteTask(id) {
+  state.tasks = state.tasks.filter(t => t.id !== id);
+  // clean up completions
+  Object.keys(state.completions).forEach(k => {
+    if (state.completions[k][id]) delete state.completions[k][id];
+  });
+  delete state.streaks[id];
+  saveState();
+  render();
+}
+
+function toggleComplete(id) {
+  const today = dKey();
+  state.completions[today] = state.completions[today] || {};
+  const wasDone = !!state.completions[today][id];
+  if (wasDone) {
+    // un-do (subtract a leaf)
+    delete state.completions[today][id];
+    state.leavesEarned = Math.max(0, state.leavesEarned - 1);
+    if (state.streaks[id]) state.streaks[id].current = Math.max(0, state.streaks[id].current - 1);
+    saveState();
+    render();
+    return;
+  }
+  state.completions[today][id] = true;
+  state.leavesEarned += 1;
+
+  // streak
+  state.streaks[id] = state.streaks[id] || { current: 0, best: 0, lastDate: null };
+  const yk = dKey(addDays(new Date(), -1));
+  if (state.streaks[id].lastDate === yk || state.streaks[id].lastDate === today) {
+    state.streaks[id].current += 1;
+  } else {
+    state.streaks[id].current = 1;
+  }
+  state.streaks[id].best = Math.max(state.streaks[id].best, state.streaks[id].current);
+  state.streaks[id].lastDate = today;
+
+  // detect stage advancement
+  const prevStage = stageForLeaves(state.leavesEarned - 1).id;
+  const newStage = stageForLeaves(state.leavesEarned).id;
+  saveState();
+  showCelebration(newStage > prevStage, newStage);
+  render();
+}
+
+/* =====================================================
+   CELEBRATIONS
+   ===================================================== */
+function showCelebration(stageUp, stageIdx) {
+  const overlay = document.createElement('div');
+  overlay.className = 'celebration';
+  const msg = stageUp
+    ? `Your tree became a ${TREE_STAGES[stageIdx].name}!`
+    : COMPLETION_MSGS[Math.floor(Math.random()*COMPLETION_MSGS.length)];
+  const quote = QUOTES[Math.floor(Math.random()*QUOTES.length)];
+  overlay.innerHTML = `
+    <div class="burst">
+      <div class="leaf-burst">
+        <svg width="80" height="80" viewBox="0 0 24 24" style="animation: leafPulse 1.4s ease-in-out infinite;"><path d="M12 3 C 6 6 4 12 6 18 C 12 16 17 12 19 4 C 16 4 14 4 12 3 Z" fill="#6b8e5a"/><path d="M6 18 Q 11 12 19 4" stroke="#3d5c3a" stroke-width="0.6" fill="none" opacity="0.7"/></svg>
+      </div>
+      <h2>${msg}</h2>
+      <div class="quote">"${quote}"</div>
+      <div class="stat">+1 Leaf · ${state.leavesEarned} total</div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  // falling leaves
+  for (let i = 0; i < 14; i++) {
+    const leaf = document.createElement('div');
+    leaf.className = 'falling-leaf';
+    const colors = ['#88a674', '#6b8e5a', '#b9cba3', '#9ec77e'];
+    leaf.style.color = colors[i%colors.length];
+    leaf.innerHTML = renderLeaf(colors[i%colors.length]);
+    leaf.style.left = (Math.random() * 100) + '%';
+    leaf.style.top = '0';
+    leaf.style.setProperty('--dx', ((Math.random() - 0.5) * 200) + 'px');
+    leaf.style.setProperty('--dr', (Math.random() * 720 - 360) + 'deg');
+    leaf.style.animationDelay = (Math.random() * 0.4) + 's';
+    overlay.appendChild(leaf);
+  }
+  requestAnimationFrame(() => overlay.classList.add('show'));
+  const close = () => { overlay.classList.remove('show'); setTimeout(() => overlay.remove(), 300); };
+  overlay.addEventListener('click', close);
+  setTimeout(close, stageUp ? 3500 : 1800);
+}
+
+function showToast(text) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = text;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2000);
+}
+
+/* =====================================================
+   RENDER
+   ===================================================== */
+function render() {
+  const app = document.getElementById('app');
+  if (!state.onboarded) {
+    renderWelcome();
+    return;
+  }
+  app.innerHTML = `
+    ${renderTopbar()}
+    ${renderViewSwitch()}
+    <div id="view-body" class="fade-in">
+      ${renderCurrentView()}
+    </div>
+    ${renderBottomNav()}
+  `;
+  attachHandlers();
+  renderTweaksPanelIfActive();
+}
+
+function renderTopbar() {
+  return `
+    <div class="topbar">
+      <div class="greeting-block">
+        <div class="greeting">${timeGreeting()} <span class="name">${escapeHtml(state.name)}</span></div>
+        <div class="date">${fmtDate()}</div>
+      </div>
+      <button class="btn-ghost" data-act="settings" style="background:transparent; border:0; color:var(--ink-faint); padding:8px; cursor:pointer;" aria-label="Settings"><svg width="22" height="22"><use href="#i-settings"/></svg></button>
+    </div>
+  `;
+}
+
+function renderViewSwitch() {
+  // only show on week/month/year
+  if (!['week','month','year'].includes(state.view)) return '';
+  return `
+    <div class="view-switch">
+      <button class="${state.view==='week'?'active':''}" data-view="week">Week</button>
+      <button class="${state.view==='month'?'active':''}" data-view="month">Month</button>
+      <button class="${state.view==='year'?'active':''}" data-view="year">Year</button>
+    </div>
+  `;
+}
+
+function renderCurrentView() {
+  switch(state.view) {
+    case 'today': return renderToday();
+    case 'week':  return renderWeek();
+    case 'month': return renderMonth();
+    case 'year':  return renderYear();
+    default: return renderToday();
+  }
+}
+
+/* ---------- TODAY ---------- */
+function renderToday() {
+  const today = dKey();
+  const todayDone = state.completions[today] || {};
+  const tasks = state.tasks;
+  const completed = tasks.filter(t => todayDone[t.id]).length;
+  const total = tasks.length;
+
+  return `
+    ${renderTreeCard()}
+
+    <div class="stat-row">
+      <div class="stat-chip">
+        <div class="v sage">${completed}/${total || 0}</div>
+        <div class="l">Today</div>
+      </div>
+      <div class="stat-chip">
+        <div class="v">${weeklyCount()}</div>
+        <div class="l">This Week</div>
+      </div>
+      <div class="stat-chip">
+        <div class="v amber">${bestStreak()}</div>
+        <div class="l">Best Streak</div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>My Tasks</h2>
+      <span class="sub">— today</span>
+      <span class="right">${total} task${total===1?'':'s'}</span>
+    </div>
+
+    <div class="task-list">
+      ${total === 0 ? `
+        <div class="empty-state">
+          <div class="icon"><svg width="28" height="28"><use href="#i-leaf"/></svg></div>
+          <h3>Your tree awaits</h3>
+          <p>Add a task you'd like to do today. Each one you complete grows the tree.</p>
+          <button class="btn btn-primary" data-act="add-task"><svg width="16" height="16"><use href="#i-plus"/></svg> Add a task</button>
+        </div>
+      ` : tasks.map(t => renderTaskRow(t, !!todayDone[t.id])).join('')}
+    </div>
+
+    <div style="height:24px"></div>
+  `;
+}
+
+function renderTreeCard() {
+  const stageIdx = getEffectiveStageIndex();
+  const stage = TREE_STAGES[stageIdx];
+  const leaves = state.leavesEarned;
+  let pct = 100;
+  if (stage.next < 999) {
+    const range = stage.next - stage.min;
+    pct = Math.min(100, Math.max(0, ((leaves - stage.min) / range) * 100));
+  }
+  return `
+    <div class="tree-card slide-up-soft">
+      <div class="tree-stage-wrap">${renderTree()}</div>
+      <div class="tree-meta">
+        <div>
+          <div class="stage-name">${stage.name}</div>
+          <div class="stage-sub">${stage.sub}</div>
+        </div>
+        <div class="leaf-count">${leaves}<small>Leaves</small></div>
+      </div>
+      ${stage.next < 999 ? `
+        <div class="next-stage">
+          <div class="lbl">
+            <span>Next: ${TREE_STAGES[stageIdx+1] ? TREE_STAGES[stageIdx+1].name : 'Ancient'}</span>
+            <span>${leaves} / ${stage.next}</span>
+          </div>
+          <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      ` : `
+        <div class="next-stage">
+          <div class="lbl"><span>Fully grown · keep tending it</span></div>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function renderTaskRow(t, done) {
+  const streak = state.streaks[t.id]?.current || 0;
+  return `
+    <div class="task-row ${done?'done':''}" data-task-id="${t.id}">
+      <div class="check" data-act="toggle" data-task-id="${t.id}">
+        <svg><use href="#i-check"/></svg>
+      </div>
+      <div class="body">
+        <div class="title">${escapeHtml(t.title)}</div>
+        ${streak > 0 ? `<div class="meta"><span class="streak">🌿 ${streak} day${streak===1?'':'s'}</span></div>` : ''}
+      </div>
+      <button class="menu-btn" data-act="task-menu" data-task-id="${t.id}" aria-label="More"><svg><use href="#i-dots"/></svg></button>
+    </div>
+  `;
+}
+
+function weeklyCount() {
+  const start = startOfWeek(new Date());
+  let n = 0;
+  for (let i = 0; i < 7; i++) {
+    const k = dKey(addDays(start, i));
+    if (state.completions[k]) n += Object.keys(state.completions[k]).length;
+  }
+  return n;
+}
+function bestStreak() {
+  return Object.values(state.streaks).reduce((m, s) => Math.max(m, s.best || 0), 0);
+}
+
+/* ---------- WEEK ---------- */
+function renderWeek() {
+  const start = startOfWeek(new Date());
+  const today = new Date(); today.setHours(23,59,59,999);
+  const todayK = dKey();
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(start, i);
+    const k = dKey(d);
+    const done = state.completions[k] ? Object.keys(state.completions[k]).length : 0;
+    days.push({ d, k, done, total: state.tasks.length, isToday: k === todayK, isFuture: d > today });
+  }
+  const weekStart = start;
+  const weekEnd = addDays(start, 6);
+  const totalCompletions = days.reduce((s, x) => s + x.done, 0);
+
+  return `
+    ${renderTreeCard()}
+
+    <div class="section-title">
+      <h2>This Week</h2>
+      <span class="sub">— ${fmtMonthShort(weekStart)} ${weekStart.getDate()}–${weekEnd.getMonth()===weekStart.getMonth() ? weekEnd.getDate() : (fmtMonthShort(weekEnd)+' '+weekEnd.getDate())}</span>
+      <span class="right">${totalCompletions} done</span>
+    </div>
+
+    <div class="week-strip">
+      ${days.map(day => `
+        <div class="day-cell ${day.isToday?'today':''} ${day.isFuture?'future':''}">
+          <div class="dow">${fmtDOW(day.d).slice(0,3)}</div>
+          <div class="num">${day.d.getDate()}</div>
+          <div class="pips">
+            ${Array.from({length: Math.min(Math.max(day.total, 1), 5)}).map((_,i) => `<div class="pip ${i < Math.min(day.done, 5) ? 'done' : ''}"></div>`).join('')}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="section-title">
+      <h2>Today's Tasks</h2>
+      <span class="sub">— tap to complete</span>
+    </div>
+
+    <div class="task-list">
+      ${state.tasks.length === 0
+        ? `<div class="empty-state"><div class="icon"><svg width="28" height="28"><use href="#i-leaf"/></svg></div><h3>No tasks yet</h3><p>Add tasks from the Today tab to start tracking your week.</p></div>`
+        : state.tasks.map(t => renderTaskRow(t, !!(state.completions[todayK] && state.completions[todayK][t.id]))).join('')
+      }
+    </div>
+
+    <div style="height:24px"></div>
+  `;
+}
+
+/* ---------- MONTH ---------- */
+function renderMonth() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = today.getMonth();
+  const first = new Date(year, month, 1);
+  const last = new Date(year, month+1, 0);
+  const startOffset = (first.getDay() + 6) % 7; // Mon-start
+  const totalCells = startOffset + last.getDate();
+  const rows = Math.ceil(totalCells / 7);
+  const totalSlots = rows * 7;
+
+  let totalDone = 0;
+  let bestDay = 0;
+
+  const cells = [];
+  for (let i = 0; i < totalSlots; i++) {
+    if (i < startOffset || i >= startOffset + last.getDate()) {
+      cells.push({ empty: true });
+      continue;
+    }
+    const day = i - startOffset + 1;
+    const d = new Date(year, month, day);
+    const k = dKey(d);
+    const done = state.completions[k] ? Object.keys(state.completions[k]).length : 0;
+    if (d <= today) totalDone += done;
+    bestDay = Math.max(bestDay, done);
+    let bg = 0;
+    if (done >= 1) bg = 1;
+    if (done >= 3) bg = 2;
+    if (done >= 5) bg = 3;
+    if (done >= 8) bg = 4;
+    cells.push({
+      empty: false, day, k, done, bg,
+      isToday: k === dKey(today),
+      isFuture: d > today
+    });
+  }
+
+  return `
+    ${renderTreeCard()}
+
+    <div class="month-card">
+      <div class="month-head">
+        <h3>${fmtMonthName(today)} ${year}</h3>
+        <span class="total">${totalDone} this month</span>
+      </div>
+      <div class="month-grid">
+        ${['M','T','W','T','F','S','S'].map(c => `<div class="dow-h">${c}</div>`).join('')}
+        ${cells.map(c => {
+          if (c.empty) return `<div class="month-cell empty"></div>`;
+          return `<div class="month-cell ${c.isToday?'today':''} ${c.isFuture?'future':''} ${c.bg ? 'bg-'+c.bg : ''}">${c.day}</div>`;
+        }).join('')}
+      </div>
+      <div class="month-legend">
+        <span>Less</span>
+        <div class="scale">
+          <span style="background:var(--paper-soft)"></span>
+          <span style="background:#f1f0d3"></span>
+          <span style="background:#dde6cf"></span>
+          <span style="background:#b9cba3"></span>
+          <span style="background:#88a674"></span>
+        </div>
+        <span>More</span>
+      </div>
+    </div>
+
+    <div class="stat-row" style="margin-bottom: 6px;">
+      <div class="stat-chip"><div class="v sage">${totalDone}</div><div class="l">Done</div></div>
+      <div class="stat-chip"><div class="v">${bestDay}</div><div class="l">Best Day</div></div>
+      <div class="stat-chip"><div class="v amber">${bestStreak()}</div><div class="l">Best Streak</div></div>
+    </div>
+
+    <div style="height:24px"></div>
+  `;
+}
+
+/* ---------- YEAR ---------- */
+function renderYear() {
+  const today = new Date();
+  const year = today.getFullYear();
+
+  // 4 quarters: Spring/Summer/Autumn/Winter (months grouped)
+  const quarters = [
+    { name: 'Q1', label: 'Winter', months: [0,1,2] },
+    { name: 'Q2', label: 'Spring', months: [3,4,5] },
+    { name: 'Q3', label: 'Summer', months: [6,7,8] },
+    { name: 'Q4', label: 'Autumn', months: [9,10,11] }
+  ];
+  const currentQ = Math.floor(today.getMonth() / 3);
+
+  // count completions per month
+  const monthCounts = Array(12).fill(0);
+  Object.keys(state.completions).forEach(k => {
+    const [y,m] = k.split('-').map(Number);
+    if (y === year) monthCounts[m-1] += Object.keys(state.completions[k]).length;
+  });
+  const totalYear = monthCounts.reduce((a,b) => a+b, 0);
+  const bestMonthCount = Math.max(...monthCounts, 1);
+
+  return `
+    ${renderTreeCard()}
+
+    <div class="section-title">
+      <h2>${year}</h2>
+      <span class="sub">— a year of small steps</span>
+      <span class="right">${totalYear} done</span>
+    </div>
+
+    <div class="season-band">
+      ${quarters.map((q, i) => {
+        const sum = q.months.reduce((s, m) => s + monthCounts[m], 0);
+        return `
+          <div class="season-pill ${i === currentQ ? 'active' : ''}">
+            <span class="num">${sum}</span>
+            ${q.label}
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="section-title">
+      <h2>Each Month</h2>
+      <span class="sub">— a tree for every month</span>
+    </div>
+
+    <div class="year-grid">
+      ${monthCounts.map((count, i) => {
+        // map month count to tree stage (relative)
+        const ratio = count / bestMonthCount;
+        let stageIdx = 0;
+        if (count === 0) stageIdx = 0;
+        else if (count < 3) stageIdx = 1;
+        else if (ratio < 0.25) stageIdx = 2;
+        else if (ratio < 0.5) stageIdx = 3;
+        else if (ratio < 0.75) stageIdx = 4;
+        else stageIdx = 5;
+        const isCurrent = i === today.getMonth();
+        return `
+          <div class="year-month ${isCurrent?'current':''}">
+            <div class="name">${fmtMonthShort(new Date(year, i, 1))}</div>
+            <div class="year-tree">${renderMiniTree(stageIdx)}</div>
+            <div class="year-stat">${count}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div style="height:32px"></div>
+  `;
+}
+
+/* =====================================================
+   BOTTOM NAV
+   ===================================================== */
+function renderBottomNav() {
+  return `
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button class="nav-btn ${state.view==='today'?'active':''}" data-view="today"><svg><use href="#i-home"/></svg><span>Today</span></button>
+        <button class="nav-btn ${state.view==='week'?'active':''}" data-view="week"><svg><use href="#i-week"/></svg><span>Week</span></button>
+        <button class="nav-btn add-btn" data-act="add-task" aria-label="Add task"><svg><use href="#i-plus"/></svg></button>
+        <button class="nav-btn ${state.view==='month'?'active':''}" data-view="month"><svg><use href="#i-month"/></svg><span>Month</span></button>
+        <button class="nav-btn ${state.view==='year'?'active':''}" data-view="year"><svg><use href="#i-year"/></svg><span>Year</span></button>
+      </div>
+    </nav>
+  `;
+}
+
+/* =====================================================
+   WELCOME
+   ===================================================== */
+let welcomeStep = 1;
+let welcomeName = '';
+
+function renderWelcome() {
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+  const overlay = document.createElement('div');
+  overlay.className = 'welcome';
+  overlay.id = 'welcome';
+  overlay.innerHTML = renderWelcomeStep();
+  document.body.appendChild(overlay);
+  attachWelcomeHandlers();
+}
+
+function renderWelcomeStep() {
+  if (welcomeStep === 1) {
+    return `
+      <div class="welcome-inner">
+        <div class="seedling">${renderTree({ stageOverride: 0, w: 220, h: 200 })}</div>
+        <div class="eyebrow">12 Week</div>
+        <h1>Plant your <span class="accent">tree</span>.</h1>
+        <p>Every task you finish grows it — a seed becomes a sapling, then a forest of small daily acts.</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="welcome-next">Get started</button>
+        </div>
+      </div>
+    `;
+  } else {
+    return `
+      <div class="welcome-inner">
+        <div class="seedling">${renderTree({ stageOverride: 1, w: 220, h: 200 })}</div>
+        <div class="eyebrow">A small beginning</div>
+        <h1>What's your <span class="accent">name</span>?</h1>
+        <p>So we can greet you each morning.</p>
+        <input type="text" class="name-input" id="welcome-name" placeholder="Your name" maxlength="24" value="${escapeAttr(welcomeName)}" autocomplete="off"/>
+        <div class="actions">
+          <button class="btn btn-primary" id="welcome-next">Begin</button>
+          <button class="btn btn-ghost" id="welcome-back" style="width:100%; margin-top:8px;">Back</button>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function attachWelcomeHandlers() {
+  const overlay = document.getElementById('welcome');
+  if (!overlay) return;
+  const next = overlay.querySelector('#welcome-next');
+  if (next) {
+    next.addEventListener('click', () => {
+      if (welcomeStep === 1) {
+        welcomeStep = 2;
+        overlay.innerHTML = renderWelcomeStep();
+        attachWelcomeHandlers();
+        setTimeout(() => overlay.querySelector('#welcome-name')?.focus(), 200);
+      } else {
+        const v = (overlay.querySelector('#welcome-name')?.value || '').trim();
+        welcomeName = v || 'Friend';
+        state.name = welcomeName;
+        state.onboarded = true;
+        saveState();
+        overlay.remove();
+        render();
+        setTimeout(() => showToast('Your tree is planted 🌱'), 300);
+      }
+    });
+  }
+  const back = overlay.querySelector('#welcome-back');
+  if (back) back.addEventListener('click', () => { welcomeStep = 1; overlay.innerHTML = renderWelcomeStep(); attachWelcomeHandlers(); });
+  const name = overlay.querySelector('#welcome-name');
+  if (name) name.addEventListener('keydown', e => { if (e.key === 'Enter') next.click(); });
+}
+
+/* =====================================================
+   ADD/EDIT TASK MODAL
+   ===================================================== */
+function openTaskModal(existing) {
+  const isEdit = !!existing;
+  const modal = document.createElement('div');
+  modal.className = 'modal-backdrop';
+  modal.innerHTML = `
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <h2>${isEdit ? 'Edit task' : 'Add a task'}</h2>
+      <p class="modal-sub">${isEdit ? 'Update the name.' : 'Something small you can do today.'}</p>
+      <div class="field">
+        <label>Task</label>
+        <input type="text" id="t-title" placeholder="e.g. Walk for 20 minutes" maxlength="80" value="${escapeAttr(existing?.title || '')}"/>
+      </div>
+      ${isEdit ? '' : `
+        <div class="field">
+          <label>Suggestions</label>
+          <div class="suggest" id="t-suggest">
+            ${SUGGESTIONS.map(s => `<button data-text="${escapeAttr(s)}">${escapeHtml(s)}</button>`).join('')}
+          </div>
+        </div>
+      `}
+      <div style="display:flex; gap:8px; margin-top:16px;">
+        <button class="btn btn-ghost" id="t-cancel" style="flex:1;">Cancel</button>
+        <button class="btn btn-primary" id="t-save" style="flex:2;">${isEdit ? 'Save' : 'Add task'}</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const input = modal.querySelector('#t-title');
+  modal.querySelectorAll('#t-suggest button').forEach(b => {
+    b.addEventListener('click', () => {
+      input.value = b.dataset.text;
+      input.focus();
+    });
+  });
+  modal.querySelector('#t-cancel').addEventListener('click', () => modal.remove());
+  modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+  modal.querySelector('#t-save').addEventListener('click', () => {
+    const v = input.value.trim();
+    if (!v) { input.focus(); input.style.borderColor = '#a85048'; return; }
+    if (isEdit) updateTask(existing.id, v);
+    else addTask(v);
+    modal.remove();
+    showToast(isEdit ? 'Task updated' : 'Task added');
+  });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') modal.querySelector('#t-save').click(); });
+  setTimeout(() => input.focus(), 280);
+}
+
+/* =====================================================
+   TASK ACTION SHEET (edit / delete)
+   ===================================================== */
+function openTaskMenu(taskId) {
+  const t = state.tasks.find(x => x.id === taskId);
+  if (!t) return;
+  const modal = document.createElement('div');
+  modal.className = 'modal-backdrop';
+  modal.innerHTML = `
+    <div class="modal" style="padding-bottom: calc(14px + var(--sa-bottom));">
+      <div class="modal-handle"></div>
+      <h2 style="font-size:18px;">${escapeHtml(t.title)}</h2>
+      <div style="margin-top: 14px;">
+        <button class="sheet-action" data-act="edit"><svg><use href="#i-edit"/></svg>Edit task</button>
+        <button class="sheet-action danger" data-act="delete"><svg><use href="#i-trash"/></svg>Delete task</button>
+      </div>
+      <div style="margin-top: 14px;">
+        <button class="btn btn-ghost" id="m-cancel" style="width:100%;">Cancel</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+  modal.querySelector('#m-cancel').addEventListener('click', () => modal.remove());
+  modal.querySelector('[data-act="edit"]').addEventListener('click', () => {
+    modal.remove();
+    openTaskModal(t);
+  });
+  modal.querySelector('[data-act="delete"]').addEventListener('click', () => {
+    modal.remove();
+    confirmDelete(t);
+  });
+}
+
+function confirmDelete(t) {
+  const modal = document.createElement('div');
+  modal.className = 'modal-backdrop';
+  modal.innerHTML = `
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <h2>Delete this task?</h2>
+      <p class="modal-sub">"${escapeHtml(t.title)}" will be removed. Past completions stay in your history.</p>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button class="btn btn-ghost" id="d-cancel" style="flex:1;">Keep</button>
+        <button class="btn btn-danger" id="d-confirm" style="flex:1;">Delete</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+  modal.querySelector('#d-cancel').addEventListener('click', () => modal.remove());
+  modal.querySelector('#d-confirm').addEventListener('click', () => {
+    deleteTask(t.id);
+    modal.remove();
+    showToast('Task removed');
+  });
+}
+
+/* =====================================================
+   SETTINGS
+   ===================================================== */
+function openSettings() {
+  const modal = document.createElement('div');
+  modal.className = 'modal-backdrop';
+  modal.innerHTML = `
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <h2>Settings</h2>
+      <div class="field" style="margin-top: 14px;">
+        <label>Your name</label>
+        <input type="text" id="s-name" value="${escapeAttr(state.name)}" maxlength="24"/>
+      </div>
+      <div style="border-top: 1px solid var(--ink-hair); margin: 14px 0;"></div>
+      <button class="sheet-action danger" id="s-reset"><svg><use href="#i-trash"/></svg>Start over (remove everything)</button>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button class="btn btn-primary" id="s-close" style="flex:1;">Done</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+  modal.querySelector('#s-close').addEventListener('click', () => {
+    state.name = (modal.querySelector('#s-name').value || '').trim() || 'Friend';
+    saveState();
+    modal.remove();
+    render();
+  });
+  modal.querySelector('#s-reset').addEventListener('click', () => {
+    if (confirm('Remove everything and start over?')) {
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      welcomeStep = 1;
+      welcomeName = '';
+      modal.remove();
+      render();
+    }
+  });
+}
+
+/* =====================================================
+   HANDLERS
+   ===================================================== */
+function attachHandlers() {
+  document.querySelectorAll('[data-view]').forEach(el => {
+    el.addEventListener('click', () => {
+      state.view = el.dataset.view;
+      saveState();
+      render();
+    });
+  });
+  document.querySelectorAll('[data-act="toggle"]').forEach(el => {
+    el.addEventListener('click', () => toggleComplete(el.dataset.taskId));
+  });
+  document.querySelectorAll('[data-act="add-task"]').forEach(el => {
+    el.addEventListener('click', () => openTaskModal());
+  });
+  document.querySelectorAll('[data-act="task-menu"]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      openTaskMenu(el.dataset.taskId);
+    });
+  });
+  document.querySelectorAll('[data-act="settings"]').forEach(el => {
+    el.addEventListener('click', openSettings);
+  });
+
+  // Long-press on task row -> menu
+  document.querySelectorAll('.task-row').forEach(row => {
+    let tHold = null;
+    const start = () => {
+      tHold = setTimeout(() => {
+        if (navigator.vibrate) try { navigator.vibrate(20); } catch(e) {}
+        openTaskMenu(row.dataset.taskId);
+      }, 500);
+    };
+    const cancel = () => { if (tHold) clearTimeout(tHold); tHold = null; };
+    row.addEventListener('touchstart', start, { passive: true });
+    row.addEventListener('touchend', cancel);
+    row.addEventListener('touchmove', cancel);
+    row.addEventListener('touchcancel', cancel);
+  });
+}
+
+/* =====================================================
+   TWEAKS
+   ===================================================== */
+let tweaksOpen = false;
+
+function setupTweakProtocol() {
+  window.addEventListener('message', (e) => {
+    if (!e.data || typeof e.data !== 'object') return;
+    if (e.data.type === '__activate_edit_mode') { tweaksOpen = true; renderTweaksPanelIfActive(); }
+    else if (e.data.type === '__deactivate_edit_mode') { tweaksOpen = false; renderTweaksPanelIfActive(); }
+  });
+  try { window.parent.postMessage({type: '__edit_mode_available'}, '*'); } catch(e) {}
+}
+
+function renderTweaksPanelIfActive() {
+  let panel = document.getElementById('tweaks-panel');
+  if (panel) panel.remove();
+  if (!tweaksOpen) return;
+  panel = document.createElement('div');
+  panel.id = 'tweaks-panel';
+  panel.className = 'tweaks-panel show';
+  const stage = tweaks.previewStage || 'auto';
+  panel.innerHTML = `
+    <h3>Tweaks <button id="tweak-close" aria-label="Close">×</button></h3>
+    <div class="tweak-row">
+      <div class="lbl">Preview tree stage</div>
+      <div class="opts" data-tweak="previewStage">
+        <button data-val="auto" class="${stage==='auto'?'active':''}">Auto</button>
+        <button data-val="0" class="${stage==='0'?'active':''}">Seed</button>
+        <button data-val="1" class="${stage==='1'?'active':''}">Sprout</button>
+        <button data-val="2" class="${stage==='2'?'active':''}">Sapling</button>
+      </div>
+      <div class="opts" data-tweak="previewStage" style="margin-top:4px;">
+        <button data-val="3" class="${stage==='3'?'active':''}">Young</button>
+        <button data-val="4" class="${stage==='4'?'active':''}">Mature</button>
+        <button data-val="5" class="${stage==='5'?'active':''}">Elder</button>
+        <button data-val="6" class="${stage==='6'?'active':''}">Ancient</button>
+      </div>
+    </div>
+    <div class="tweak-row">
+      <div class="lbl">Demo</div>
+      <div class="opts">
+        <button id="tweak-celebrate">Test celebration</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(panel);
+  panel.querySelector('#tweak-close').addEventListener('click', () => {
+    tweaksOpen = false;
+    renderTweaksPanelIfActive();
+    try { window.parent.postMessage({type: '__edit_mode_dismissed'}, '*'); } catch(e) {}
+  });
+  panel.querySelectorAll('[data-tweak] button').forEach(b => {
+    b.addEventListener('click', () => {
+      const key = b.parentElement.dataset.tweak;
+      tweaks[key] = b.dataset.val;
+      saveTweaks();
+      try { window.parent.postMessage({type:'__edit_mode_set_keys', edits: { [key]: b.dataset.val }}, '*'); } catch(e) {}
+      renderTweaksPanelIfActive();
+      render();
+    });
+  });
+  panel.querySelector('#tweak-celebrate').addEventListener('click', () => {
+    showCelebration(true, getEffectiveStageIndex());
+  });
+}
+
+/* =====================================================
+   UTIL
+   ===================================================== */
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function escapeAttr(s) { return escapeHtml(s); }
+
+/* =====================================================
+   PWA
+   ===================================================== */
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    self.addEventListener('install', e => self.skipWaiting());
+    self.addEventListener('activate', e => self.clients.claim());
+    self.addEventListener('fetch', e => {
+      e.respondWith(
+        caches.open('twelve-week-zen-v1').then(c =>
+          c.match(e.request).then(cached =>
+            cached || fetch(e.request).then(res => {
+              if (e.request.method === 'GET' && res.status === 200) c.put(e.request, res.clone());
+              return res;
+            }).catch(() => cached)
+          )
+        )
+      );
+    });
+  `;
+  const blob = new Blob([swCode], { type: 'application/javascript' });
+  const url = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(url).catch(() => {});
+}
+
+/* =====================================================
+   BOOT
+   ===================================================== */
+function boot() {
+  setupTweakProtocol();
+  render();
+}
+boot();
+</script>
+</body>
+</html>
